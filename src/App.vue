@@ -28,7 +28,7 @@
             <img src="https://yanxuan-item.nosdn.127.net/221317c85274a188174352474b859d7b.jpg" />
           </td>
           <td>
-              
+
           </td>
         </tr>
       </tbody>
@@ -41,7 +41,13 @@
 // 1.创建组件-初始化
 // 2.实现功能
     // (1)双击显示,并且自动聚焦
+      
+      // v-if v-else @dbclick
+      // 自动聚焦
+      // $nextTick => $refs 获取到dom 进行focus获取焦点
     // (2)失去焦点,隐藏输入框
+      // @blur 操作 isEdit 即可
+      
     // (3)回显标签信息
     // (4)内容修改了,回车 => 修改标签信息
 
