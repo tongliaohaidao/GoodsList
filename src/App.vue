@@ -17,16 +17,8 @@
             <img src="https://yanxuan-item.nosdn.127.net/f8c37ffa41ab1eb84bff499e1f6acfc7.jpg" />
           </td>
           <td>
-            <div class="my-tag">
-              <!-- <input 
-                class="input"
-                type="text"
-                placeholder="输入标签"
-              /> -->
-              <div class="text">
-                茶具
-              </div>
-            </div>
+            <!-- 标签组件 -->
+             <MyTag></MyTag>
           </td>
         </tr>
         <tr>
@@ -36,17 +28,7 @@
             <img src="https://yanxuan-item.nosdn.127.net/221317c85274a188174352474b859d7b.jpg" />
           </td>
           <td>
-            <div class="my-tag">
-              <!-- <input
-                ref="inp"
-                class="input"
-                type="text"
-                placeholder="输入标签"
-              /> -->
-              <div class="text">
-                男靴
-              </div>
-            </div>
+              
           </td>
         </tr>
       </tbody>
@@ -55,9 +37,20 @@
 </template>
 
 <script>
+// my-tag 标签组件的封装
+// 1.创建组件-初始化
+// 2.实现功能
+    // (1)双击显示,并且自动聚焦
+    // (2)失去焦点,隐藏输入框
+    // (3)回显标签信息
+    // (4)内容修改了,回车 => 修改标签信息
+
+import MyTag from './components/MyTag.vue';
 export default {
   name: 'TableCase',
-  components: {},
+  components: {
+    MyTag
+  },
   data() {
     return {
       goods: [
@@ -137,21 +130,6 @@ export default {
       color: #999;
     }
   }
-  .my-tag {
-    cursor: pointer;
-    .input {
-      appearance: none;
-      outline: none;
-      border: 1px solid #ccc;
-      width: 100px;
-      height: 40px;
-      box-sizing: border-box;
-      padding: 10px;
-      color: #666;
-      &::placeholder {
-        color: #666;
-      }
-    }
-  }
+
 }
 </style>
