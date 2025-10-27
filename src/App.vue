@@ -18,7 +18,7 @@
           </td>
           <td>
             <!-- 标签组件 -->
-             <MyTag></MyTag>
+             <MyTag v-model="tempText"></MyTag>
           </td>
         </tr>
         <tr>
@@ -28,7 +28,7 @@
             <img src="https://yanxuan-item.nosdn.127.net/221317c85274a188174352474b859d7b.jpg" />
           </td>
           <td>
-
+             <MyTag v-model="tempText2"></MyTag>
           </td>
         </tr>
       </tbody>
@@ -47,9 +47,13 @@
       // $nextTick => $refs 获取到dom 进行focus获取焦点
     // (2)失去焦点,隐藏输入框
       // @blur 操作 isEdit 即可
-      
+
     // (3)回显标签信息
+        // 回显的标签信息是父组件传递过来的
+        // v-model实现功能(简化代码) v-model === :value 和@input
+        // 组件内部通过props接收，：value设置给输入框
     // (4)内容修改了,回车 => 修改标签信息
+        // @keyup.enter, 触发事件 $emit('input',e.target.value)
 
 import MyTag from './components/MyTag.vue';
 export default {
@@ -59,6 +63,9 @@ export default {
   },
   data() {
     return {
+      // 测试组件功能临时数据
+      tempText:'水杯',
+      tempText2:'钢笔',
       goods: [
         {
           id: 101,
